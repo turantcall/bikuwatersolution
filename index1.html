@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biku Water Solution | Pure Water, Enhanced Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <style>
+    :root {
+      --navy: #0d1f3c;
+      --blue: #1352a0;
+      --sky: #1e90ff;
+      --aqua: #00c6fb;
+      --gold: #f0a500;
+      --gold-light: #ffd166;
+      --white: #ffffff;
+      --light: #f4f8ff;
+      --gray: #6b7c99;
+      --dark-text: #0d1f3c;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;color:var(--dark-text);background:#fff;overflow-x:hidden;}
+
+    /* ── NAVBAR ── */
+    .navbar{
+      background:rgba(13,31,60,0.98);
+      backdrop-filter:blur(16px);
+      padding:10px 0;
+      position:sticky;top:0;z-index:1000;
+      border-bottom:1px solid rgba(0,198,251,0.15);
+      box-shadow:0 4px 30px rgba(0,0,0,0.3);
+    }
+    .navbar-brand img{height:54px;width:54px;border-radius:50%;object-fit:cover;border:2px solid var(--aqua);box-shadow:0 0 12px rgba(0,198,251,0.4);}
+    .brand-name{font-size:1.15rem;font-weight:800;color:#fff;letter-spacing:0.5px;line-height:1.1;}
+    .brand-sub{font-size:0.6rem;color:var(--aqua);letter-spacing:2.5px;text-transform:uppercase;}
+    .navbar-nav .nav-link{color:rgba(255,255,255,0.82)!important;font-size:0.9rem;font-weight:500;padding:6px 13px!important;transition:all .25s;border-radius:6px;}
+    .navbar-nav .nav-link:hover{color:var(--aqua)!important;background:rgba(0,198,251,0.08);}
+    .nav-call{background:linear-gradient(135deg,var(--gold),#e8900a)!important;color:#fff!important;border-radius:25px!important;padding:7px 20px!important;font-weight:700!important;box-shadow:0 4px 15px rgba(240,165,0,0.35);}
+    .nav-call:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(240,165,0,0.45)!important;}
+    .navbar-toggler{border:1px solid rgba(255,255,255,0.25);}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    /* ── HERO SLIDER ── */
+    .hero-swiper{width:100%;height:100vh;min-height:580px;position:relative;}
+    .swiper-slide{position:relative;display:flex;align-items:center;overflow:hidden;}
+    .slide-bg{
+      position:absolute;inset:0;
+      background-size:cover;background-position:center;
+      transition:transform 8s ease;
+    }
+    .swiper-slide-active .slide-bg{transform:scale(1.06);}
+    .slide-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(13,31,60,0.88) 0%,rgba(13,31,60,0.55) 55%,rgba(13,31,60,0.15) 100%);}
+    .slide-content{position:relative;z-index:2;padding:0 20px;}
+    .slide-badge{display:inline-block;background:rgba(0,198,251,0.18);border:1px solid rgba(0,198,251,0.45);color:var(--aqua);padding:5px 16px;border-radius:20px;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+    .slide-title{font-family:'Merriweather',serif;font-size:clamp(2rem,4.5vw,3.8rem);color:#fff;line-height:1.18;margin-bottom:16px;font-weight:900;}
+    .slide-title span{color:var(--aqua);}
+    .slide-desc{font-size:1.05rem;color:rgba(255,255,255,0.78);max-width:520px;line-height:1.75;margin-bottom:32px;font-weight:400;}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),#e8900a);color:#fff;padding:13px 30px;border-radius:30px;font-weight:700;font-size:0.95rem;text-decoration:none;border:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(240,165,0,0.4);transition:all .3s;}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(240,165,0,0.55);color:#fff;}
+    .btn-ghost{background:transparent;color:#fff;padding:12px 28px;border-radius:30px;font-weight:600;font-size:0.95rem;text-decoration:none;border:1.5px solid rgba(255,255,255,0.45);display:inline-flex;align-items:center;gap:8px;transition:all .3s;margin-left:12px;}
+    .btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:#fff;color:#fff;transform:translateY(-2px);}
+
+    /* Slide product image */
+    .slide-img-wrap{position:relative;z-index:2;text-align:center;}
+    .slide-img-wrap img{max-height:380px;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.4));animation:floatImg 3s ease-in-out infinite;}
+    @keyframes floatImg{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+    /* Swiper pagination & nav */
+    .swiper-pagination-bullet{background:rgba(255,255,255,0.5);width:10px;height:10px;opacity:1;}
+    .swiper-pagination-bullet-active{background:var(--aqua);width:28px;border-radius:5px;}
+    .swiper-button-next,.swiper-button-prev{color:var(--aqua)!important;background:rgba(13,31,60,0.6);width:44px!important;height:44px!important;border-radius:50%;border:1px solid rgba(0,198,251,0.3);}
+    .swiper-button-next::after,.swiper-button-prev::after{font-size:16px!important;font-weight:900;}
+
+    /* ── STATS BAR ── */
+    .stats-bar{background:linear-gradient(90deg,var(--navy),var(--blue));padding:26px 0;border-top:2px solid rgba(0,198,251,0.2);}
+    .stat-item{text-align:center;border-right:1px solid rgba(255,255,255,0.1);padding:4px 10px;}
+    .stat-item:last-child{border-right:none;}
+    .stat-num{font-family:'Merriweather',serif;font-size:2rem;font-weight:900;color:var(--aqua);}
+    .stat-lbl{font-size:0.75rem;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+
+    /* ── SECTION COMMON ── */
+    section{padding:86px 0;}
+    .sec-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:8px;}
+    .sec-title{font-family:'Merriweather',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy);line-height:1.28;margin-bottom:14px;}
+    .sec-desc{color:var(--gray);font-size:0.97rem;line-height:1.85;max-width:600px;}
+    .divider{width:48px;height:3.5px;background:linear-gradient(90deg,var(--aqua),var(--sky));border-radius:2px;margin:14px 0 22px;}
+    .divider.center{margin:14px auto 22px;}
+
+    /* ── ABOUT ── */
+    .about-sec{background:var(--light);}
+    .about-img-box{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(13,31,60,0.18);position:relative;}
+    .about-img-box img{width:100%;height:360px;object-fit:cover;display:block;}
+    .exp-badge{position:absolute;bottom:-16px;right:-16px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:16px;padding:18px 22px;text-align:center;box-shadow:0 10px 30px rgba(13,31,60,0.35);}
+    .exp-num{font-family:'Merriweather',serif;font-size:2.4rem;font-weight:900;color:var(--aqua);line-height:1;}
+    .exp-txt{font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:3px;}
+    .about-feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;}
+    .af-item{display:flex;gap:12px;align-items:flex-start;}
+    .af-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--aqua),var(--sky));display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.9rem;flex-shrink:0;}
+    .af-text strong{display:block;font-size:0.9rem;color:var(--navy);font-weight:700;margin-bottom:2px;}
+    .af-text span{font-size:0.8rem;color:var(--gray);}
+
+    /* ── PRODUCTS ── */
+    .products-sec{background:#fff;}
+    .prod-card{border-radius:20px;overflow:hidden;box-shadow:0 6px 30px rgba(13,31,60,0.08);transition:all .4s cubic-bezier(.175,.885,.32,1.275);background:#fff;border:1px solid rgba(13,31,60,0.06);height:100%;}
+    .prod-card:hover{transform:translateY(-12px);box-shadow:0 24px 60px rgba(13,31,60,0.15);}
+    .prod-img{height:210px;background:var(--light);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px;}
+    .prod-img img{max-height:170px;max-width:100%;object-fit:contain;transition:transform .4s;}
+    .prod-card:hover .prod-img img{transform:scale(1.06);}
+    .prod-body{padding:22px;}
+    .prod-cat{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:6px;}
+    .prod-body h5{font-family:'Merriweather',serif;font-size:1.1rem;color:var(--navy);margin-bottom:8px;}
+    .prod-body p{font-size:0.85rem;color:var(--gray);line-height:1.65;margin-bottom:16px;}
+    .prod-link{color:var(--sky);font-size:0.87rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .25s;}
+    .prod-link:hover{color:var(--aqua);gap:10px;}
+.prod-img {
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+.prod-img img {
+  mix-blend-mode: multiply;
+  background: transparent;
+}
+    /* ── SERVICES ── */
+    .services-sec{background:linear-gradient(160deg,var(--navy) 0%,#1352a0 100%);position:relative;overflow:hidden;}
+    .services-sec::before{content:'';position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,198,251,0.1) 0%,transparent 70%);}
+    .services-sec .sec-title{color:#fff;}
+    .services-sec .sec-label{color:var(--aqua);}
+    .services-sec .sec-desc{color:rgba(255,255,255,0.68);}
+    .srv-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:30px 22px;text-align:center;transition:all .3s;backdrop-filter:blur(8px);height:100%;}
+    .srv-card:hover{background:rgba(255,255,255,0.11);transform:translateY(-6px);border-color:rgba(0,198,251,0.35);box-shadow:0 16px 40px rgba(0,0,0,0.2);}
+    .srv-icon{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,rgba(0,198,251,0.18),rgba(30,144,255,0.18));border:1.5px solid rgba(0,198,251,0.3);display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:var(--aqua);margin:0 auto 18px;transition:all .3s;}
+    .srv-card:hover .srv-icon{background:linear-gradient(135deg,var(--aqua),var(--sky));color:#fff;box-shadow:0 8px 20px rgba(0,198,251,0.3);}
+    .srv-card h5{font-family:'Merriweather',serif;font-size:1.05rem;color:#fff;margin-bottom:10px;}
+    .srv-card p{font-size:0.84rem;color:rgba(255,255,255,0.62);line-height:1.7;margin:0;}
+
+    /* ── WHY US ── */
+    .why-sec{background:var(--light);}
+    .why-card{display:flex;gap:18px;padding:24px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(13,31,60,0.07);transition:all .3s;height:100%;}
+    .why-card:hover{transform:translateY(-4px);box-shadow:0 14px 38px rgba(13,31,60,0.12);}
+    .why-icon{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--aqua),var(--sky));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;}
+    .why-text h6{font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:5px;}
+    .why-text p{font-size:0.84rem;color:var(--gray);line-height:1.65;margin:0;}
+
+    /* ── TESTIMONIALS ── */
+    .testi-sec{background:#fff;}
+    .testi-card{background:var(--light);border-radius:20px;padding:28px;border:1px solid rgba(19,82,160,0.1);position:relative;height:100%;transition:all .3s;}
+    .testi-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,31,60,0.09);}
+    .testi-card::before{content:'"';font-family:'Merriweather',serif;font-size:5.5rem;color:var(--sky);opacity:0.12;position:absolute;top:8px;left:18px;line-height:1;}
+    .testi-stars{color:var(--gold);font-size:0.82rem;margin-bottom:12px;}
+    .testi-text{font-size:0.9rem;color:var(--gray);line-height:1.8;margin-bottom:20px;position:relative;z-index:1;}
+    .testi-author{display:flex;align-items:center;gap:12px;}
+    .testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;flex-shrink:0;}
+    .testi-name{font-weight:700;font-size:0.9rem;color:var(--navy);}
+    .testi-loc{font-size:0.75rem;color:var(--gray);}
+
+    /* ── CTA ── */
+    .cta-sec{background:linear-gradient(135deg,var(--navy),var(--blue));padding:80px 0;text-align:center;position:relative;overflow:hidden;}
+    .cta-sec::before{content:'';position:absolute;top:-60%;left:-5%;width:45%;height:220%;background:radial-gradient(ellipse,rgba(0,198,251,0.1) 0%,transparent 70%);}
+    .cta-sec h2{font-family:'Merriweather',serif;font-size:clamp(1.7rem,3vw,2.5rem);color:#fff;margin-bottom:14px;}
+    .cta-sec p{color:rgba(255,255,255,0.7);font-size:1rem;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+    /* ── FOOTER ── */
+    footer{background:#060e1f;padding:60px 0 0;}
+    .foot-brand{font-family:'Merriweather',serif;font-size:1.35rem;color:#fff;margin-bottom:3px;}
+    .foot-tag{font-size:0.7rem;color:var(--aqua);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+    .foot-desc{font-size:0.85rem;color:rgba(255,255,255,0.48);line-height:1.85;max-width:270px;}
+    .foot-heading{font-size:0.75rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:18px;}
+    .foot-links{list-style:none;padding:0;}
+    .foot-links li{margin-bottom:10px;}
+    .foot-links a{color:rgba(255,255,255,0.52);text-decoration:none;font-size:0.87rem;transition:color .25s;display:flex;align-items:center;gap:8px;}
+    .foot-links a:hover{color:var(--aqua);}
+    .foot-contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+    .foot-ci{width:32px;height:32px;border-radius:8px;background:rgba(0,198,251,0.1);display:flex;align-items:center;justify-content:center;color:var(--aqua);font-size:0.82rem;flex-shrink:0;margin-top:2px;}
+    .foot-ct{font-size:0.84rem;color:rgba(255,255,255,0.55);line-height:1.6;}
+    .foot-ct a{color:rgba(255,255,255,0.55);text-decoration:none;transition:color .25s;}
+    .foot-ct a:hover{color:var(--aqua);}
+    .social-row{display:flex;gap:10px;margin-top:20px;}
+    .soc-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:0.95rem;text-decoration:none;transition:all .3s;}
+    .soc-btn:hover{background:var(--sky);border-color:var(--sky);color:#fff;transform:translateY(-3px);}
+    .foot-bottom{border-top:1px solid rgba(255,255,255,0.07);padding:20px 0;margin-top:40px;text-align:center;}
+    .foot-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.3);margin:0;}
+    .foot-bottom span{color:var(--aqua);}
+
+    /* ── SCROLL TOP ── */
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:linear-gradient(135deg,var(--aqua),var(--sky));color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,198,251,0.35);opacity:0;pointer-events:none;transition:all .3s;z-index:999;}
+    .scroll-top.show{opacity:1;pointer-events:all;}
+    .scroll-top:hover{transform:translateY(-3px);color:#fff;}
+
+    /* ── FADE IN ── */
+    .fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+    .fade-in.visible{opacity:1;transform:translateY(0);}
+
+    /* Responsive */
+    @media(max-width:991px){
+      .hero-swiper{height:auto;min-height:520px;}
+      .slide-img-wrap{display:none;}
+    }
+    @media(max-width:767px){
+      .about-feat{grid-template-columns:1fr;}
+      .exp-badge{position:static;display:inline-block;margin-top:16px;}
+      .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.1);}
+      .stat-item:last-child{border-bottom:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index1.html">
+      <img src="logo.png" alt="Biku Water Solution Logo"/>
+      <div>
+        <div class="brand-name">Biku Water Solution</div>
+        <div class="brand-sub">Complete Water Solution</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index1.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link nav-call" href="tel:9849820627"><i class="fas fa-phone-alt"></i> 9849820627</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ HERO SLIDER ════ -->
+<div class="swiper hero-swiper">
+  <div class="swiper-wrapper">
+
+    <!-- Slide 1 – RO Purifier -->
+    <div class="swiper-slide">
+      <div class="slide-bg" style="background:linear-gradient(135deg,#0d1f3c 0%,#1352a0 60%,#0d6e9e 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center" style="min-height:100vh;">
+          <div class="col-lg-6 slide-content py-5">
+            <div class="slide-badge"><i class="fas fa-award me-2"></i>Nepal's #1 Water Solution</div>
+            <h1 class="slide-title">Pure Water for <span>Every Home</span> in Nepal</h1>
+            <p class="slide-desc">Advanced RO Purification Systems with 6–7 stage filtration. Removes 99% contaminants — taste the difference of truly clean water.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="products.html" class="btn-gold"><i class="fas fa-tint"></i> Explore Products</a>
+              <a href="#contact" class="btn-ghost"><i class="fas fa-headset"></i> Get Free Quote</a>
+            </div>
+          </div>
+          <div class="col-lg-6 slide-img-wrap py-5">
+            <img src="water-purifier.png" alt="RO Water Purifier"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 – Solar Heater -->
+    <div class="swiper-slide">
+      <div class="slide-bg" style="background:linear-gradient(135deg,#0a1a2e 0%,#1a4060 60%,#0d5e4a 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center" style="min-height:100vh;">
+          <div class="col-lg-6 slide-content py-5">
+            <div class="slide-badge"><i class="fas fa-sun me-2"></i>Eco-Friendly Energy</div>
+            <h1 class="slide-title">Save Energy with <span>Solar Water Heaters</span></h1>
+            <p class="slide-desc">Stainless steel inner tank, vacuum tubes, 1.5KW backup. Withstands 25mm hailstone. Long-lasting & efficient for Kathmandu's climate.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="products.html" class="btn-gold"><i class="fas fa-sun"></i> View Heaters</a>
+              <a href="#contact" class="btn-ghost"><i class="fas fa-phone"></i> Call Now</a>
+            </div>
+          </div>
+          <div class="col-lg-6 slide-img-wrap py-5">
+            <img src="solar-heater.png" alt="Solar Water Heater"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 – Kitchen Chimney -->
+    <div class="swiper-slide">
+      <div class="slide-bg" style="background:linear-gradient(135deg,#1a0a2e 0%,#3a1060 60%,#1a2040 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center" style="min-height:100vh;">
+          <div class="col-lg-6 slide-content py-5">
+            <div class="slide-badge"><i class="fas fa-wind me-2"></i>Clean Kitchen Air</div>
+            <h1 class="slide-title">Premium <span>Kitchen Chimney</span> & Gas Burner</h1>
+            <p class="slide-desc">Keep your kitchen smoke-free with our high-performance chimney range. Multiple styles — wall-mounted, island & filterless variants available.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="products.html" class="btn-gold"><i class="fas fa-wind"></i> View Chimneys</a>
+              <a href="#contact" class="btn-ghost"><i class="fas fa-phone"></i> Get Quote</a>
+            </div>
+          </div>
+          <div class="col-lg-6 slide-img-wrap py-5">
+            <img src="chimney.png" alt="Kitchen Chimney"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 – Sand Filtration -->
+    <div class="swiper-slide">
+      <div class="slide-bg" style="background:linear-gradient(135deg,#0d1f3c 0%,#0a4060 60%,#0d3060 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center" style="min-height:100vh;">
+          <div class="col-lg-6 slide-content py-5">
+            <div class="slide-badge"><i class="fas fa-industry me-2"></i>Industrial Grade</div>
+            <h1 class="slide-title">Industrial <span>Sand Filtration</span> Systems</h1>
+            <p class="slide-desc">Multi-layer SSV, MFV, FRP vessels. Removes iron, magnesium, arsenic & turbidity with 20–30 micron filtration. Ideal for factories, hospitals & offices.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="products.html" class="btn-gold"><i class="fas fa-layer-group"></i> Learn More</a>
+              <a href="#contact" class="btn-ghost"><i class="fas fa-headset"></i> Enquire Now</a>
+            </div>
+          </div>
+          <div class="col-lg-6 slide-img-wrap py-5">
+            <img src="ro-filter.png" alt="Filtration System"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="swiper-pagination" style="bottom:30px;"></div>
+  <div class="swiper-button-prev" style="left:20px;"></div>
+  <div class="swiper-button-next" style="right:20px;"></div>
+</div>
+
+<!-- ════ STATS ════ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row g-0 text-center">
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">500+</div><div class="stat-lbl">Happy Clients</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">4+</div><div class="stat-lbl">Product Lines</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">24/7</div><div class="stat-lbl">Customer Support</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<section class="about-sec" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 fade-in">
+        <div class="about-img-box">
+          <img src="logo1.png" alt="About Biku Water Solution" style="object-fit:contain;background:#e8f0fe;padding:30px;"/>
+          <div class="exp-badge">
+            <div class="exp-num">15+</div>
+            <div class="exp-txt">Years Serving<br>Kathmandu</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-in">
+        <div class="sec-label">Who We Are</div>
+        <h2 class="sec-title">Nepal's Trusted Complete<br>Water Solution Provider</h2>
+        <div class="divider"></div>
+        <p class="sec-desc">Biku Water Solution (BWS) has been delivering clean, healthy, and great-tasting water to homes, industries, hospitals, and offices across Kathmandu for over 15 years. Our mission is simple — pure water for every family at a reasonable price.</p>
+        <p class="sec-desc mt-3">We provide effective water treatment systems that fit your needs — from residential RO purifiers to large-scale industrial sand filtration units.</p>
+        <div class="about-feat">
+          <div class="af-item">
+            <div class="af-icon"><i class="fas fa-check"></i></div>
+            <div class="af-text"><strong>Eco-Friendly</strong><span>Sustainable purification</span></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><i class="fas fa-tools"></i></div>
+            <div class="af-text"><strong>Expert Team</strong><span>Professional installation</span></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><i class="fas fa-tag"></i></div>
+            <div class="af-text"><strong>Best Prices</strong><span>Affordable & reasonable</span></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><i class="fas fa-headset"></i></div>
+            <div class="af-text"><strong>After-Sales Care</strong><span>Always here for you</span></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold mt-4 d-inline-flex"><i class="fas fa-phone-alt"></i> Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRODUCTS ════ -->
+<section class="products-sec" id="products">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="sec-label">Our Products</div>
+      <h2 class="sec-title">Water & Home Solutions</h2>
+      <div class="divider center"></div>
+      <p class="sec-desc mx-auto">Complete range of water purification, solar heating, and kitchen appliances — everything for a clean and comfortable home.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="prod-card">
+          <div class="prod-img"><img src="ro-filter.png" alt="Sand Filtration System"/></div>
+          <div class="prod-body">
+            <div class="prod-cat">Water Treatment</div>
+            <h5>Double Sand Filtration</h5>
+            <p>SSV, MFV, FRP vessels. Multi-layer media. Removes iron, arsenic & turbidity. 20–30 micron rating.</p>
+            <a href="product-details.html" class="prod-link">View Details <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="prod-card">
+          <div class="prod-img"><img src="water-purifier.png" alt="RO Water Purifier"/></div>
+          <div class="prod-body">
+            <div class="prod-cat">Purification</div>
+            <h5>RO Water Purifier</h5>
+            <p>Reverse Osmosis with 6–7 stage filtration. Removes 99% contaminants. For home, office & industry.</p>
+            <a href="product-details.html" class="prod-link">View Details <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="prod-card">
+          <div class="prod-img"><img src="solar-heater.png" alt="Solar Water Heater"/></div>
+          <div class="prod-body">
+            <div class="prod-cat">Solar Energy</div>
+            <h5>Solar Water Heater</h5>
+            <p>Stainless steel tank, vacuum tubes, 1.5KW backup. Withstands 25mm hailstone. Eco-efficient.</p>
+            <a href="product-details.html" class="prod-link">View Details <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="prod-card">
+          <div class="prod-img" style="background:#111;"><img src="chimney.png" alt="Kitchen Chimney"/></div>
+          <div class="prod-body">
+            <div class="prod-cat">Kitchen</div>
+            <h5>Kitchen Chimney & Gas Burner</h5>
+            <p>Premium chimneys for smoke-free kitchens. Multiple styles. Gas burners with brass burners included.</p>
+            <a href="product-details.html" class="prod-link">View Details <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 fade-in">
+      <a href="products.html" class="btn-gold"><i class="fas fa-th-large"></i> View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SERVICES ════ -->
+<section class="services-sec" id="services">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="sec-label">Our Services</div>
+      <h2 class="sec-title">What We Offer</h2>
+      <div class="divider center" style="background:linear-gradient(90deg,var(--aqua),rgba(0,198,251,0.3));"></div>
+      <p class="sec-desc mx-auto">End-to-end water solutions — from consultation and installation to maintenance and 24/7 after-sales support.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-tools"></i></div>
+          <h5>Water System Installation</h5>
+          <p>Complete installation of RO systems, sand filtration units at your home, office, industry or hospital.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-wrench"></i></div>
+          <h5>Maintenance & Repair</h5>
+          <p>Regular servicing, filter replacement and repair of all water treatment equipment to keep systems running perfectly.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-flask"></i></div>
+          <h5>Water Quality Testing</h5>
+          <p>Professional water testing to identify contaminants and recommend the best purification solution for your needs.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-sun"></i></div>
+          <h5>Solar Heater Installation</h5>
+          <p>Expert solar water heater installation with proper orientation and connections for maximum efficiency.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-wind"></i></div>
+          <h5>Chimney Installation</h5>
+          <p>Professional kitchen chimney fitting with proper ductwork, electrical connections and post-install testing.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-headset"></i></div>
+          <h5>24/7 After-Sales Support</h5>
+          <p>Dedicated support for all queries, emergency visits and product guidance — available whenever you need us.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ WHY US ════ -->
+<section class="why-sec" id="why">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 fade-in">
+        <div class="sec-label">Why Choose Us</div>
+        <h2 class="sec-title">The BWS Advantage</h2>
+        <div class="divider"></div>
+        <p class="sec-desc">For over 15 years, thousands of families and businesses in Kathmandu trust Biku Water Solution for reliable, affordable, and professional water treatment services.</p>
+        <a href="#contact" class="btn-gold mt-4 d-inline-flex"><i class="fas fa-phone-alt"></i> Contact Us Today</a>
+      </div>
+      <div class="col-lg-7 fade-in">
+        <div class="row g-3">
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-award"></i></div><div class="why-text"><h6>15+ Years Experience</h6><p>Trusted by hundreds of households and industries across Kathmandu Valley.</p></div></div></div>
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-leaf"></i></div><div class="why-text"><h6>Eco-Friendly</h6><p>Sustainable water purification that conserves resources while delivering clean water.</p></div></div></div>
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-rupee-sign"></i></div><div class="why-text"><h6>Reasonable Pricing</h6><p>Best quality products at prices that fit every budget — no hidden costs.</p></div></div></div>
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-home"></i></div><div class="why-text"><h6>Any Location</h6><p>We serve homes, hospitals, offices and factories anywhere in Kathmandu.</p></div></div></div>
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><div class="why-text"><h6>Quality Guarantee</h6><p>All products tested and certified. We stand behind everything we install.</p></div></div></div>
+          <div class="col-md-6"><div class="why-card"><div class="why-icon"><i class="fas fa-clock"></i></div><div class="why-text"><h6>Fast & Reliable</h6><p>Quick response, on-time installation and prompt after-sales support.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section class="testi-sec" id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="sec-label">Testimonials</div>
+      <h2 class="sec-title">What Our Customers Say</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"We installed the RO system from Biku Water Solution 2 years ago. The water quality is excellent and the team was very professional during installation."</p>
+          <div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Ramesh Shrestha</div><div class="testi-loc"><i class="fas fa-map-marker-alt me-1" style="color:var(--sky);font-size:0.68rem;"></i>Kathmandu</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"The solar water heater from BWS has saved us significantly on electricity bills. Great product, great service, and very affordable pricing!"</p>
+          <div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Sunita Tamang</div><div class="testi-loc"><i class="fas fa-map-marker-alt me-1" style="color:var(--sky);font-size:0.68rem;"></i>Bhaktapur</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p class="testi-text">"We use their sand filtration system in our factory. Works flawlessly, easy maintenance, and the team is always available for support. Highly recommended!"</p>
+          <div class="testi-author"><div class="testi-avatar">B</div><div><div class="testi-name">Bikash Pradhan</div><div class="testi-loc"><i class="fas fa-map-marker-alt me-1" style="color:var(--sky);font-size:0.68rem;"></i>Lalitpur</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA ════ -->
+<section class="cta-sec">
+  <div class="container position-relative">
+    <div class="fade-in">
+      <h2>Ready for Pure, Clean Water?</h2>
+      <p>Contact us today for a free consultation and quote. We serve all of Kathmandu Valley and surrounding areas.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="tel:9849820627" class="btn-gold"><i class="fas fa-phone-alt"></i> Call: 9849820627</a>
+        <a href="mailto:khadkabikram944@gmail.com" class="btn-ghost"><i class="fas fa-envelope"></i> Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER / CONTACT ════ -->
+<footer id="contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <img src="logo.png" alt="Logo" style="width:50px;height:50px;border-radius:50%;border:2px solid var(--aqua);"/>
+          <div>
+            <div class="foot-brand">Biku Water Solution</div>
+            <div class="foot-tag">Complete Water Solution</div>
+          </div>
+        </div>
+        <p class="foot-desc">Providing clean, healthy water solutions to homes, industries and offices across Kathmandu for over 15 years.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/61558082247962" target="_blank" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/9779849820627" target="_blank" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <div class="foot-heading">Quick Links</div>
+        <ul class="foot-links">
+          <li><a href="index1.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> About Us</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Products</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Services</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <div class="foot-heading">Products</div>
+        <ul class="foot-links">
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Sand Filtration System</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> RO Water Purifier</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Solar Water Heater</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Kitchen Chimney</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Gas Burner</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <div class="foot-heading">Contact Info</div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="foot-ct">Tarakeshwor-3, Kathmandu, Nepal</div>
+        </div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-phone-alt"></i></div>
+          <div class="foot-ct"><a href="tel:9849820627">9849820627</a></div>
+        </div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-envelope"></i></div>
+          <div class="foot-ct"><a href="mailto:khadkabikram944@gmail.com">khadkabikram944@gmail.com</a></div>
+        </div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fab fa-facebook-f"></i></div>
+          <div class="foot-ct"><a href="https://www.facebook.com/61558082247962" target="_blank">Facebook Page</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2025 <span>Biku Water Solution</span>. All Rights Reserved. Tarakeshwor-3, Kathmandu, Nepal</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+  // Hero Swiper
+  new Swiper('.hero-swiper', {
+    loop: true,
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    speed: 900,
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+  });
+
+  // Scroll to top
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => st.classList.toggle('show', scrollY > 400));
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

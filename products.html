@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products | Biku Water Solution</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1f3c;
+      --blue: #1352a0;
+      --sky: #1e90ff;
+      --aqua: #00c6fb;
+      --gold: #f0a500;
+      --white: #ffffff;
+      --light: #f4f8ff;
+      --gray: #6b7c99;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;color:var(--navy);background:#f8faff;overflow-x:hidden;}
+
+    /* ── NAVBAR ── */
+    .navbar{background:rgba(13,31,60,0.98);backdrop-filter:blur(16px);padding:10px 0;position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(0,198,251,0.15);box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+    .navbar-brand img{height:50px;width:50px;border-radius:50%;object-fit:cover;border:2px solid var(--aqua);box-shadow:0 0 12px rgba(0,198,251,0.4);}
+    .brand-name{font-size:1.1rem;font-weight:800;color:#fff;line-height:1.1;}
+    .brand-sub{font-size:0.58rem;color:var(--aqua);letter-spacing:2.5px;text-transform:uppercase;}
+    .navbar-nav .nav-link{color:rgba(255,255,255,0.82)!important;font-size:0.9rem;font-weight:500;padding:6px 13px!important;transition:all .25s;border-radius:6px;}
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active{color:var(--aqua)!important;background:rgba(0,198,251,0.08);}
+    .nav-call{background:linear-gradient(135deg,var(--gold),#e8900a)!important;color:#fff!important;border-radius:25px!important;padding:7px 20px!important;font-weight:700!important;box-shadow:0 4px 15px rgba(240,165,0,0.35);}
+    .navbar-toggler{border:1px solid rgba(255,255,255,0.25);}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    /* ── PAGE HERO ── */
+    .page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:70px 0 50px;position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,198,251,0.12) 0%,transparent 70%);}
+    .page-hero::after{content:'';position:absolute;bottom:-60px;left:10%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(30,144,255,0.1) 0%,transparent 70%);}
+    .breadcrumb-item a{color:var(--aqua);text-decoration:none;font-size:0.85rem;}
+    .breadcrumb-item.active{color:rgba(255,255,255,0.6);font-size:0.85rem;}
+    .breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,0.3);}
+    .page-hero h1{font-family:'Merriweather',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:#fff;margin-bottom:10px;}
+    .page-hero p{color:rgba(255,255,255,0.68);font-size:0.97rem;max-width:500px;}
+
+    /* ── LAYOUT ── */
+    .products-layout{padding:50px 0 80px;}
+
+    /* ── SIDEBAR ── */
+    .sidebar{position:sticky;top:90px;}
+    .sidebar-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(13,31,60,0.09);margin-bottom:20px;border:1px solid rgba(13,31,60,0.06);}
+    .sidebar-head{background:linear-gradient(135deg,var(--navy),var(--blue));padding:16px 20px;display:flex;align-items:center;gap:10px;}
+    .sidebar-head i{color:var(--aqua);font-size:1rem;}
+    .sidebar-head span{font-weight:700;color:#fff;font-size:0.92rem;letter-spacing:0.5px;}
+    .cat-list{list-style:none;padding:10px 0;margin:0;}
+    .cat-list li a{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;color:var(--navy);text-decoration:none;font-size:0.88rem;font-weight:500;transition:all .25s;border-left:3px solid transparent;}
+    .cat-list li a:hover{background:var(--light);color:var(--sky);border-left-color:var(--sky);}
+    .cat-list li a.active{background:linear-gradient(90deg,rgba(0,198,251,0.1),transparent);color:var(--sky);border-left-color:var(--aqua);font-weight:700;}
+    .cat-list li a .cat-icon{width:32px;height:32px;border-radius:8px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--sky);transition:all .25s;flex-shrink:0;}
+    .cat-list li a:hover .cat-icon,.cat-list li a.active .cat-icon{background:linear-gradient(135deg,var(--aqua),var(--sky));color:#fff;}
+    .cat-list li a .cat-label{flex:1;margin:0 10px;}
+    .cat-badge{background:var(--light);color:var(--gray);font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:600;}
+    .cat-list li a.active .cat-badge{background:var(--aqua);color:#fff;}
+
+    /* Contact sidebar card */
+    .contact-side{padding:20px;}
+    .contact-side p{font-size:0.82rem;color:var(--gray);line-height:1.7;margin-bottom:16px;}
+    .btn-side-call{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold),#e8900a);color:#fff;padding:11px 20px;border-radius:25px;font-weight:700;font-size:0.88rem;text-decoration:none;box-shadow:0 4px 15px rgba(240,165,0,0.3);transition:all .3s;width:100%;margin-bottom:10px;}
+    .btn-side-call:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(240,165,0,0.4);color:#fff;}
+    .btn-side-wb{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25d366,#1da852);color:#fff;padding:11px 20px;border-radius:25px;font-weight:700;font-size:0.88rem;text-decoration:none;transition:all .3s;width:100%;}
+    .btn-side-wb:hover{transform:translateY(-2px);color:#fff;}
+
+    /* ── SEARCH + FILTER BAR ── */
+    .filter-bar{background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 3px 16px rgba(13,31,60,0.07);margin-bottom:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid rgba(13,31,60,0.06);}
+    .search-wrap{position:relative;flex:1;min-width:200px;}
+    .search-wrap input{width:100%;padding:9px 16px 9px 40px;border:1.5px solid #e0e8f5;border-radius:10px;font-size:0.88rem;font-family:'Outfit',sans-serif;color:var(--navy);outline:none;transition:border .25s;background:var(--light);}
+    .search-wrap input:focus{border-color:var(--sky);}
+    .search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:0.85rem;}
+    .results-count{font-size:0.85rem;color:var(--gray);white-space:nowrap;}
+    .results-count span{color:var(--sky);font-weight:700;}
+
+    /* ── PRODUCT GRID ── */
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;}
+
+    /* product card */
+    .prod-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(13,31,60,0.08);border:1px solid rgba(13,31,60,0.05);transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:pointer;display:flex;flex-direction:column;}
+    .prod-card:hover{transform:translateY(-10px);box-shadow:0 22px 55px rgba(13,31,60,0.14);}
+    .prod-card.hidden{display:none;}
+
+    .prod-img-wrap{height:190px;background:var(--light);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;position:relative;}
+    .prod-img-wrap img{max-height:150px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s;}
+    .prod-card:hover .prod-img-wrap img{transform:scale(1.07);}
+    .prod-img-wrap.dark-bg{background:#1a1a1a;}
+    .prod-img-wrap.dark-bg img{mix-blend-mode:normal;}
+
+    .prod-badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--aqua),var(--sky));color:#fff;font-size:0.65rem;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:0.5px;}
+    .prod-badge.new{background:linear-gradient(135deg,#22c55e,#16a34a);}
+    .prod-badge.hot{background:linear-gradient(135deg,#f97316,#ea580c);}
+
+    .prod-body{padding:18px;flex:1;display:flex;flex-direction:column;}
+    .prod-cat-tag{font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:5px;}
+    .prod-body h5{font-family:'Merriweather',serif;font-size:1rem;color:var(--navy);margin-bottom:8px;line-height:1.35;}
+    .prod-body p{font-size:0.82rem;color:var(--gray);line-height:1.65;margin-bottom:14px;flex:1;}
+    .prod-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+    .prod-link{color:var(--sky);font-size:0.82rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .25s;}
+    .prod-link:hover{color:var(--aqua);gap:8px;}
+    .prod-enquire{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-size:0.78rem;font-weight:600;padding:7px 14px;border-radius:20px;text-decoration:none;transition:all .3s;white-space:nowrap;}
+    .prod-enquire:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,31,60,0.3);color:#fff;}
+
+    /* No results */
+    .no-results{text-align:center;padding:60px 20px;display:none;}
+    .no-results i{font-size:3rem;color:#d0dcea;margin-bottom:14px;}
+    .no-results p{color:var(--gray);font-size:0.92rem;}
+
+    /* ── BUTTONS ── */
+    .btn-gold{background:linear-gradient(135deg,var(--gold),#e8900a);color:#fff;padding:12px 28px;border-radius:30px;font-weight:700;font-size:0.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(240,165,0,0.35);transition:all .3s;}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(240,165,0,0.5);color:#fff;}
+
+    /* ── FOOTER ── */
+    footer{background:#060e1f;padding:50px 0 0;}
+    .foot-brand{font-family:'Merriweather',serif;font-size:1.2rem;color:#fff;margin-bottom:3px;}
+    .foot-tag{font-size:0.68rem;color:var(--aqua);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+    .foot-desc{font-size:0.83rem;color:rgba(255,255,255,0.45);line-height:1.85;max-width:260px;}
+    .foot-heading{font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:16px;}
+    .foot-links{list-style:none;padding:0;}
+    .foot-links li{margin-bottom:9px;}
+    .foot-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.84rem;transition:color .25s;display:flex;align-items:center;gap:8px;}
+    .foot-links a:hover{color:var(--aqua);}
+    .foot-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+    .foot-ci{width:30px;height:30px;border-radius:7px;background:rgba(0,198,251,0.1);display:flex;align-items:center;justify-content:center;color:var(--aqua);font-size:0.8rem;flex-shrink:0;margin-top:2px;}
+    .foot-ct{font-size:0.82rem;color:rgba(255,255,255,0.52);line-height:1.6;}
+    .foot-ct a{color:rgba(255,255,255,0.52);text-decoration:none;transition:color .25s;}
+    .foot-ct a:hover{color:var(--aqua);}
+    .social-row{display:flex;gap:9px;margin-top:18px;}
+    .soc-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.55);font-size:0.9rem;text-decoration:none;transition:all .3s;}
+    .soc-btn:hover{background:var(--sky);border-color:var(--sky);color:#fff;transform:translateY(-3px);}
+    .foot-bottom{border-top:1px solid rgba(255,255,255,0.07);padding:18px 0;margin-top:36px;text-align:center;}
+    .foot-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.28);margin:0;}
+    .foot-bottom span{color:var(--aqua);}
+
+    /* Scroll top */
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:linear-gradient(135deg,var(--aqua),var(--sky));color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,198,251,0.35);opacity:0;pointer-events:none;transition:all .3s;z-index:999;}
+    .scroll-top.show{opacity:1;pointer-events:all;}
+    .scroll-top:hover{transform:translateY(-3px);color:#fff;}
+
+    /* Fade in */
+    .fade-in{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+    .fade-in.visible{opacity:1;transform:translateY(0);}
+
+    @media(max-width:991px){
+      .sidebar{position:static;margin-bottom:28px;}
+    }
+    @media(max-width:575px){
+      .prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index1.html">
+      <img src="logo.png" alt="Logo"/>
+      <div>
+        <div class="brand-name">Biku Water Solution</div>
+        <div class="brand-sub">Complete Water Solution</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index1.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index1.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="index1.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="index1.html#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link nav-call" href="tel:9849820627"><i class="fas fa-phone-alt"></i> 9849820627</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index1.html"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="breadcrumb-item active">Products</li>
+      </ol>
+    </nav>
+    <h1>Our Products</h1>
+    <p>Complete range of water purification, solar heating & kitchen appliances for homes, offices and industries.</p>
+  </div>
+</div>
+
+<!-- ── MAIN LAYOUT ── -->
+<div class="products-layout">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ══ SIDEBAR ══ -->
+      <div class="col-lg-3">
+        <div class="sidebar">
+
+          <!-- Categories -->
+          <div class="sidebar-card fade-in">
+            <div class="sidebar-head">
+              <i class="fas fa-th-list"></i>
+              <span>Product Categories</span>
+            </div>
+            <ul class="cat-list" id="catList">
+              <li>
+                <a href="#" class="active" data-cat="all">
+                  <div class="cat-icon"><i class="fas fa-border-all"></i></div>
+                  <span class="cat-label">All Products</span>
+                  <span class="cat-badge" id="cnt-all">8</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-cat="water">
+                  <div class="cat-icon"><i class="fas fa-tint"></i></div>
+                  <span class="cat-label">Water Purifier</span>
+                  <span class="cat-badge" id="cnt-water">3</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-cat="filtration">
+                  <div class="cat-icon"><i class="fas fa-layer-group"></i></div>
+                  <span class="cat-label">Sand Filtration</span>
+                  <span class="cat-badge" id="cnt-filtration">2</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-cat="solar">
+                  <div class="cat-icon"><i class="fas fa-sun"></i></div>
+                  <span class="cat-label">Solar Heater</span>
+                  <span class="cat-badge" id="cnt-solar">1</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-cat="kitchen">
+                  <div class="cat-icon"><i class="fas fa-wind"></i></div>
+                  <span class="cat-label">Kitchen</span>
+                  <span class="cat-badge" id="cnt-kitchen">2</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact CTA -->
+          <div class="sidebar-card fade-in">
+            <div class="sidebar-head">
+              <i class="fas fa-headset"></i>
+              <span>Need Help?</span>
+            </div>
+            <div class="contact-side">
+              <p>Not sure which product suits you? Call us — our experts will guide you for free!</p>
+              <a href="tel:9849820627" class="btn-side-call"><i class="fas fa-phone-alt"></i> 9849820627</a>
+              <a href="https://wa.me/9779849820627" target="_blank" class="btn-side-wb"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+          </div>
+
+          <!-- Info card -->
+          <div class="sidebar-card fade-in">
+            <div class="sidebar-head">
+              <i class="fas fa-info-circle"></i>
+              <span>Why Buy From Us?</span>
+            </div>
+            <ul style="list-style:none;padding:14px 20px;margin:0;">
+              <li style="display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:0.83rem;color:var(--navy);">
+                <i class="fas fa-check-circle" style="color:var(--aqua);flex-shrink:0;"></i> 15+ Years Experience
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:0.83rem;color:var(--navy);">
+                <i class="fas fa-check-circle" style="color:var(--aqua);flex-shrink:0;"></i> Free Installation
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:0.83rem;color:var(--navy);">
+                <i class="fas fa-check-circle" style="color:var(--aqua);flex-shrink:0;"></i> Warranty on All Products
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:0.83rem;color:var(--navy);">
+                <i class="fas fa-check-circle" style="color:var(--aqua);flex-shrink:0;"></i> After-Sales Support
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:0.83rem;color:var(--navy);">
+                <i class="fas fa-check-circle" style="color:var(--aqua);flex-shrink:0;"></i> Reasonable Pricing
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ PRODUCTS AREA ══ -->
+      <div class="col-lg-9">
+
+        <!-- Filter bar -->
+        <div class="filter-bar fade-in">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search products..."/>
+          </div>
+          <div class="results-count">Showing <span id="showCount">8</span> products</div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="prod-grid" id="prodGrid">
+
+          <!-- 1. RO Under-Sink -->
+          <div class="prod-card fade-in" data-cat="water" data-name="ro under sink filter purifier">
+            <div class="prod-img-wrap">
+              <span class="prod-badge hot">Best Seller</span>
+              <img src="ro-filter.png" alt="RO Under Sink Filter"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Water Purifier</div>
+              <h5>RO Under-Sink Filter</h5>
+              <p>Multi-stage under-sink RO filtration. Compact design, easy installation. Removes all major contaminants.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Kent RO -->
+          <div class="prod-card fade-in" data-cat="water" data-name="kent ro water purifier reverse osmosis">
+            <div class="prod-img-wrap">
+              <span class="prod-badge new">New Arrival</span>
+              <img src="water-purifier.png" alt="Kent RO Purifier"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Water Purifier</div>
+              <h5>RO Water Purifier (Wall Mount)</h5>
+              <p>6–7 stage RO filtration. Wall-mounted design. Removes 99% contaminants including arsenic & chloride.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Industrial RO -->
+          <div class="prod-card fade-in" data-cat="water" data-name="industrial ro commercial water purifier">
+            <div class="prod-img-wrap">
+              <img src="ro-filter.png" alt="Industrial RO"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Water Purifier</div>
+              <h5>Industrial RO System</h5>
+              <p>High-capacity commercial RO for factories, hospitals and offices. Custom capacity available.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sand Filtration SSV/MFV -->
+          <div class="prod-card fade-in" data-cat="filtration" data-name="double sand filtration ssv mfv frp system">
+            <div class="prod-img-wrap">
+              <span class="prod-badge">Industrial</span>
+              <img src="ro-filter.png" alt="Sand Filtration"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Sand Filtration</div>
+              <h5>Double Sand Filtration System</h5>
+              <p>SSV, MFV & FRP vessels. Multi-layer media (Pebbles, MNO2, Andrasite, activated carbon). 20–30 micron.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. FRP Drain -->
+          <div class="prod-card fade-in" data-cat="filtration" data-name="frp drain filtration vessel industrial">
+            <div class="prod-img-wrap">
+              <img src="ro-filter.png" alt="FRP Drain"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Sand Filtration</div>
+              <h5>FRP Drain Filtration Vessel</h5>
+              <p>Heavy-duty FRP (Drain) vessel for large-scale water treatment. Removes iron, arsenic & turbidity.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Solar Heater -->
+          <div class="prod-card fade-in" data-cat="solar" data-name="solar water heater supreme vacuum tube">
+            <div class="prod-img-wrap">
+              <span class="prod-badge new">Eco-Friendly</span>
+              <img src="solar-heater.png" alt="Solar Water Heater"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Solar Heater</div>
+              <h5>Solar Water Heater System</h5>
+              <p>SS inner tank, 3-target vacuum tubes, 1.5KW backup rod, copper collector plates. Hailstone-resistant 25mm.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Kitchen Chimney -->
+          <div class="prod-card fade-in" data-cat="kitchen" data-name="kitchen chimney hood black glass">
+            <div class="prod-img-wrap dark-bg">
+              <span class="prod-badge hot">Popular</span>
+              <img src="chimney.png" alt="Kitchen Chimney"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Kitchen</div>
+              <h5>Premium Kitchen Chimney</h5>
+              <p>High-suction black glass chimney. Touch controls, LED lights, baffle filter. Multiple sizes available.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Gas Burner -->
+          <div class="prod-card fade-in" data-cat="kitchen" data-name="gas burner faber stove 3 burner glass">
+            <div class="prod-img-wrap dark-bg">
+              <span class="prod-badge new">New</span>
+              <img src="gas-burner.png" alt="Gas Burner"/>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat-tag">Kitchen</div>
+              <h5>3-Burner Glass Gas Stove</h5>
+              <p>Faber 3-burner black glass gas stove with brass burners. Toughened glass top, auto-ignition available.</p>
+              <div class="prod-footer">
+                <a href="product-details.html" class="prod-link">Details <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:9849820627" class="prod-enquire">Enquire</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- No results -->
+        <div class="no-results" id="noResults">
+          <i class="fas fa-search"></i>
+          <p>No products found. Try a different search or category.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <img src="logo.png" alt="Logo" style="width:46px;height:46px;border-radius:50%;border:2px solid var(--aqua);"/>
+          <div>
+            <div class="foot-brand">Biku Water Solution</div>
+            <div class="foot-tag">Complete Water Solution</div>
+          </div>
+        </div>
+        <p class="foot-desc">Providing clean water solutions to Kathmandu for 15+ years.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/61558082247962" target="_blank" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/9779849820627" target="_blank" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <div class="foot-heading">Navigation</div>
+        <ul class="foot-links">
+          <li><a href="index1.html"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Home</a></li>
+          <li><a href="index1.html#about"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> About</a></li>
+          <li><a href="products.html"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Products</a></li>
+          <li><a href="index1.html#services"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Services</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="foot-heading">Categories</div>
+        <ul class="foot-links">
+          <li><a href="#" onclick="filterCat('water')"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Water Purifier</a></li>
+          <li><a href="#" onclick="filterCat('filtration')"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Sand Filtration</a></li>
+          <li><a href="#" onclick="filterCat('solar')"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Solar Heater</a></li>
+          <li><a href="#" onclick="filterCat('kitchen')"><i class="fas fa-chevron-right" style="font-size:0.62rem;"></i> Kitchen</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="foot-heading">Contact</div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="foot-ct">Tarakeshwor-3, Kathmandu, Nepal</div>
+        </div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-phone-alt"></i></div>
+          <div class="foot-ct"><a href="tel:9849820627">9849820627</a></div>
+        </div>
+        <div class="foot-contact-item">
+          <div class="foot-ci"><i class="fas fa-envelope"></i></div>
+          <div class="foot-ct"><a href="mailto:khadkabikram944@gmail.com">khadkabikram944@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2025 <span>Biku Water Solution</span>. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll top
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => st.classList.toggle('show', scrollY > 300));
+
+  // Fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // ── FILTER LOGIC ──
+  let activeCat = 'all';
+  let searchVal = '';
+
+  function filterCat(cat) {
+    activeCat = cat;
+    // Update sidebar active
+    document.querySelectorAll('#catList a').forEach(a => {
+      a.classList.toggle('active', a.dataset.cat === cat);
+    });
+    applyFilter();
+    // Scroll to grid on mobile
+    if (window.innerWidth < 992) {
+      document.getElementById('prodGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return false;
+  }
+
+  function applyFilter() {
+    const cards = document.querySelectorAll('.prod-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+      const matchSearch = card.dataset.name.toLowerCase().includes(searchVal.toLowerCase()) ||
+                          card.querySelector('h5').textContent.toLowerCase().includes(searchVal.toLowerCase()) ||
+                          card.querySelector('p').textContent.toLowerCase().includes(searchVal.toLowerCase());
+      if (matchCat && matchSearch) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('showCount').textContent = visible;
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // Category click
+  document.querySelectorAll('#catList a').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      filterCat(this.dataset.cat);
+    });
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', function() {
+    searchVal = this.value;
+    applyFilter();
+  });
+
+  // URL param support: products.html?cat=solar
+  const urlCat = new URLSearchParams(window.location.search).get('cat');
+  if (urlCat) filterCat(urlCat);
+</script>
+</body>
+</html>
